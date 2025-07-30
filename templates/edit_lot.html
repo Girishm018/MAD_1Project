@@ -1,0 +1,22 @@
+{% extends "admin_layout.html" %}
+{% block title %}Edit Parking Lot{% endblock %}
+{% block content %}
+<div class="my_panel">
+  <h3>Edit Lot: {{ lot.location_name }}</h3>
+  {% if msg %}<div class="alert alert-warning">{{ msg }}</div>{% endif %}
+  <form method="POST">
+    <label>Name</label>
+    <input name="location_name" value="{{ lot.location_name }}" required>
+    <label>Address</label>
+    <input name="address" value="{{ lot.address }}" required>
+    <label>Pin Code</label>
+    <input name="pincode" value="{{ lot.pincode }}" required>
+    <label>Price</label>
+    <input name="price" type="number" value="{{ lot.price }}" required>
+    <label>Capacity</label>
+    <input name="capacity" type="number" value="{{ lot.capacity }}" required>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="/admin_dashboard" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

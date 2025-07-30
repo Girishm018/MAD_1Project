@@ -1,0 +1,12 @@
+{% extends "user_layout.html" %}
+{% block content %}
+<div class="my_panel text-center">
+  <h2>My Parking Summary</h2>
+
+  {% if no_data %}
+    <p>No reservation history yet.</p>
+  {% else %}
+    <img src="data:image/png;base64,{{ chart_url }}" alt="My Summary" class="img-fluid">
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<div class="my_panel">
+    <h3 class="text-center">Recent Parking History</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr><th>ID</th><th>Location</th><th>Vehicle</th><th>Time</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for r in reservations %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.spot.lot.location_name }}</td>
+                <td>{{ r.vehicle_number }}</td>
+                <td>{{ r.parking_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if not r.leaving_time %}
+                        <a href="/release/{{ r.id }}" class="btn btn-warning btn-sm">Release</a>
+                    {% else %}
+                        <span class="text-success">Parked Out</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form method="GET" action="{{ url_for('user_dashboard') }}" class="d-flex mb-3">
+        <input type="text"
+            class="form-control me-2"
+            name="q"
+            placeholder="Search by location / pincode"
+            value="{{ q }}">
+        <button class="btn btn-primary">Search</button>
+    </form>
+
+    {% if lots %}
+    <h4>Parking Lots{% if q %} @ {{ q }}{% endif %}</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Address</th>
+                <th>Availability</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lot in lots %}
+            <tr>
+                <td>{{ lot.id }}</td>
+                <td>{{ lot.location_name }}</td>
+                <td>{{ lot.address }}</td>
+                <td>{{ lot.availability }}</td>
+                <td><a href="{{ url_for('book_spot', lot_id=lot.id) }}" class="btn btn-success">Book</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No parking lots found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

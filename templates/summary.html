@@ -1,0 +1,12 @@
+{% extends "admin_layout.html" %}
+{% block content %}
+<div class="my_panel text-center">
+  <h2>Admin Summary</h2>
+
+  <h4>Spots Occupancy</h4>
+  <img src="data:image/png;base64,{{ chart1 }}" alt="Occupancy Chart" class="img-fluid">
+
+  <h4 class="mt-4">Revenue by Lot</h4>
+  <img src="data:image/png;base64,{{ chart2 }}" alt="Revenue Chart" class="img-fluid">
+</div>
+{% endblock %}

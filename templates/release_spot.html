@@ -1,0 +1,19 @@
+{% extends "user_layout.html" %}
+{% block title %}Release Spot{% endblock %}
+{% block content %}
+<div class="my_panel">
+  <h4>Release Parking Spot</h4>
+  <table class="table">
+     <tr><th>Spot&nbsp;ID</th><td>{{ res.spot.id }}</td></tr>
+     <tr><th>Vehicle&nbsp;No.</th><td>{{ res.vehicle_number }}</td></tr>
+     <tr><th>Parked&nbsp;At</th><td>{{ res.parking_time.strftime("%Y-%m-%d %H:%M") }}</td></tr>
+     <tr><th>Rate&nbsp;/hr</th><td>₹{{ res.cost_per_hour }}</td></tr>
+     <tr><th>~ Est. Cost*</th><td>₹{{ est_cost }}</td></tr>
+  </table>
+  <form method="POST">
+     <button class="btn btn-warning">Release</button>
+     <a href="/user_dashboard" class="btn btn-secondary">Cancel</a>
+  </form>
+  <small class="text-muted">*Estimate shown for first hour; final cost based on exact duration.</small>
+</div>
+{% endblock %}

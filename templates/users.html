@@ -1,0 +1,46 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="text-center text-primary">Registered Users</h3>
+
+    <!-- 🔍 Search Form -->
+    <form method="GET" action="{{ url_for('view_users') }}" class="d-flex justify-content-center mb-4">
+        <input class="form-control w-50 me-2"
+               type="text"
+               name="q"
+               placeholder="Search by user name"
+               value="{{ query }}">
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    {% if users %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Pincode</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.fullname }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.address }}</td>
+                    <td>{{ user.pincode }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-center text-muted">No users found matching "{{ query }}".</p>
+    {% endif %}
+</div>
+{% endblock %}

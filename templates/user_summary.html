@@ -1,0 +1,12 @@
+{% extends "admin_layout.html" %}
+{% block content %}
+<div class="my_panel text-center">
+  <h2>User Summary</h2>
+
+  {% if no_data %}
+    <p>No reservation data yet.</p>
+  {% else %}
+    <img src="data:image/png;base64,{{ chart_url }}" alt="User Summary" class="img-fluid">
+  {% endif %}
+</div>
+{% endblock %}

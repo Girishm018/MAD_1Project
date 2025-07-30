@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/static/main.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div class="my_container">
+        <!-- Centered Heading -->
+        <div class="text-center my-4">
+            <h1 style="color: red;">My Vehicle Parking</h1>
+        </div>
+
+        <div class="my_panel">
+            <nav class="navbar navbar-expand-lg" style="background-color: black; padding: 10px; border-radius: 10px;">
+                <div class="container-fluid d-flex justify-content-between align-items-center w-100">
+
+                    <span class="navbar-text text-white me-3">Welcome  {{ username }}</span>
+
+                    
+                    <div class="d-flex justify-content-center flex-grow-1">
+                        <div class="d-flex gap-3">
+                            <a class="nav-link" href="/" style="color: whitesmoke;">Home</a>
+                            <a class="nav-link" href="{{ url_for('view_users') }}" style="color: whitesmoke;">Users</a>
+
+                            <a class="nav-link" href="/admin_summary" style="color: whitesmoke;">Summary</a>
+                            <a class="nav-link" href="/login" style="color: whitesmoke;">Logout</a>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </nav>
+            {%block content%}
+           <!--child html content-->
+            {%endblock%}
+        </div>
+    </div>
+    
+</body>
+</html>
