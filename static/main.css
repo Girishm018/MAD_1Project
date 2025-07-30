@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(to right, #e0f2ff, #ffffff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Centering for welcome page */
+.fullscreen-center {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom right, #cce7ff, #e6f0ff);
+}
+
+/* Welcome Box */
+.welcome-container {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 50px 30px;
+    border-radius: 20px;
+    border: 1px solid #007bff;
+    box-shadow: 0 12px 35px rgba(0, 123, 255, 0.2);
+    width: 90%;
+    max-width: 500px;
+}
+
+.welcome-container a.btn {
+    font-size: 20px;
+    padding: 12px 30px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 12px rgba(0, 123, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.welcome-container a.btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* General Container */
+.my_container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Panel */
+.my_panel {
+    padding: 25px;
+    border-radius: 10px;
+    background-color: #f3f8ff;
+    margin-top: 20px;
+}
+
+/* Form Styling */
+.input_form {
+    border: 1px solid #007bff;
+    max-width: 600px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: #eef5ff;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
+}
+
+/* Typography */
+.center {
+    text-align: center;
+    margin: auto;
+    color: #003366;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+.error_msgs {
+    text-align: center;
+    margin-top: 10px;
+    color: red;
+    font-weight: 600;
+}
+
+/* Dashboard Cards */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn-primary, .btn-success, .btn-warning, .btn-danger, .btn-secondary {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Table Enhancements */
+table.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+table th {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+}
+
+table td {
+    text-align: center;
+}
+
+/* Responsive Enhancements */
+@media screen and (max-width: 768px) {
+    .my_container, .input_form {
+        padding: 15px;
+    }
+}
